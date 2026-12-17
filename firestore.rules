@@ -1,0 +1,15 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /progress/{name} {
+      allow get: if name.matches('^[a-z0-9._-]{2,32}$');
+      allow list, delete: if false;
+      allow create, update: if name.matches('^[a-z0-9._-]{2,32}$')
+        && request.resource.data.keys().hasOnly(['p', 't'])
+        && request.resource.data.p is string
+        && request.resource.data.p.size() < 900000
+        && request.resource.data.t is int;
+    }
+    match /{document=**} { allow read, write: if false; }
+  }
+}
