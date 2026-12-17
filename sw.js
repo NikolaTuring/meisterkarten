@@ -1,4 +1,4 @@
-const CACHE = "mk-v1";
+const CACHE = "mk-v2";
 const ASSETS = ["./", "index.html", "manifest.webmanifest", "icon.svg"];
 
 self.addEventListener("install", e => {
